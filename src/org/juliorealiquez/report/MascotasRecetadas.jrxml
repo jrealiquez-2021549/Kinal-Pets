@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MascotasRecetadas" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9ab5d782-5ebf-406b-aaaa-6ccf8912fa8c">
+	<property name="ireport.zoom" value="1.3310000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[call sp_InformeMascotasRecetadas();]]>
+	</queryString>
+	<field name="codigoReceta" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreMascota" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="especie" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="raza" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="sexo" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fechaNacimiento" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="color" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="pesoActualKg" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band height="752">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="2d1fb4ab-8dd7-455c-a666-52d43a6f5208"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="119" splitType="Stretch">
+			<staticText>
+				<reportElement x="304" y="58" width="268" height="24" uuid="1223197d-8826-48ce-8968-ec992e38c884"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Informe de Mascotas Recetadas]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="42" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="9" width="69" height="20" uuid="ceef4d31-2b8d-4e00-b0ca-cc59fcbac3c2"/>
+				<text><![CDATA[Codigo Receta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="304" y="9" width="41" height="20" uuid="88e039ba-1054-42f1-a1b2-4335cda50c51"/>
+				<text><![CDATA[Sexo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="89" y="9" width="48" height="20" uuid="ee0cc854-6867-4f7c-a039-24d2026e1f60"/>
+				<text><![CDATA[Nombre Mascota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="156" y="9" width="59" height="20" uuid="10c54abd-872e-410c-b59b-f7197b3c3434"/>
+				<text><![CDATA[Especie]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="234" y="9" width="50" height="20" uuid="c993409e-4893-4ea5-90a2-4c2c884e7ca5"/>
+				<text><![CDATA[Raza]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="365" y="9" width="96" height="20" uuid="52b8beef-6792-4177-a673-16e15db88e0d"/>
+				<text><![CDATA[Fecha de Nacimiento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="472" y="9" width="39" height="20" uuid="4fa2255e-1686-45eb-8bba-6623902b88f1"/>
+				<text><![CDATA[Color]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="526" y="9" width="46" height="20" uuid="4eea23ab-742f-490c-88cf-ecb4d22478e5"/>
+				<text><![CDATA[Peso]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="29" width="572" height="1" uuid="febf7a00-1b13-41b0-b332-f88c3d0b7e14"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="32" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="6" width="69" height="20" uuid="3999ee87-4e86-4d0b-b305-0b13a6fe316d"/>
+				<textFieldExpression><![CDATA[$F{codigoReceta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="304" y="6" width="41" height="20" uuid="b9136b55-eccc-4c01-8d60-f712a03761e8"/>
+				<textFieldExpression><![CDATA[$F{sexo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="89" y="6" width="48" height="20" uuid="19d65196-abe2-43f7-baab-c2e4e682d0fe"/>
+				<textFieldExpression><![CDATA[$F{nombreMascota}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="156" y="6" width="59" height="20" uuid="8b3a303a-0b0a-44b6-9bd3-bd7ee8e13f39"/>
+				<textFieldExpression><![CDATA[$F{especie}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="234" y="6" width="50" height="20" uuid="dcc16d52-2aa1-4f94-bd52-47796460ab96"/>
+				<textFieldExpression><![CDATA[$F{raza}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="365" y="6" width="96" height="20" uuid="424270ab-d5a2-4c1b-952c-d4cd2e90e1be"/>
+				<textFieldExpression><![CDATA[$F{fechaNacimiento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="472" y="6" width="39" height="20" uuid="a9a158a5-4183-43ab-8ddf-07295ea6e342"/>
+				<textFieldExpression><![CDATA[$F{color}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="526" y="6" width="46" height="20" uuid="f3586bc2-d90b-438f-bcbd-a8d30ca3e13f"/>
+				<textFieldExpression><![CDATA[$F{pesoActualKg}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

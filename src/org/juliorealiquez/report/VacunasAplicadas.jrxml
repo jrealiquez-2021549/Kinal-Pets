@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="VacunasAplicadas" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="166b3d03-18f3-446d-8ddf-066b331678a3">
+	<property name="ireport.zoom" value="1.3310000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[call sp_InformeVacunacionAplicada();]]>
+	</queryString>
+	<field name="codigoVacunacion" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreMascota" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="concat(Veterinarios.nombreVeterinario, &quot; &quot;, Veterinarios.apellidoVeterinario)" class="java.lang.String"/>
+	<field name="nombreVacuna" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band height="752">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="d5210264-733f-4726-a928-ef29675602d9"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="125" splitType="Stretch">
+			<staticText>
+				<reportElement x="315" y="60" width="257" height="24" uuid="9a434b5a-8ee9-4a97-bafd-b30253423e27"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Reporte de Vacunas Aplicadas]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="38" splitType="Stretch">
+			<staticText>
+				<reportElement x="49" y="9" width="100" height="20" uuid="8dcc4785-1ec8-4a2e-a961-84d719cd3e24"/>
+				<text><![CDATA[Codigo Vacunacion]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="171" y="9" width="100" height="20" uuid="c0f8a632-c619-4084-8ec8-723ec6e7e9df"/>
+				<text><![CDATA[Mascota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="294" y="9" width="100" height="20" uuid="3a13988c-dc3d-4c95-bb89-d15d7377d83f"/>
+				<text><![CDATA[Veterinario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="416" y="9" width="100" height="20" uuid="54d48f95-6f1d-43ab-9af9-117e72c0e44a"/>
+				<text><![CDATA[Vacuna]]></text>
+			</staticText>
+			<line>
+				<reportElement x="38" y="29" width="491" height="1" uuid="4d60cfce-07f8-4c28-ace6-b11693046602"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="31" splitType="Stretch">
+			<textField>
+				<reportElement x="49" y="6" width="100" height="20" uuid="4678d73d-0271-4aad-b0f7-c3477ff2fac6"/>
+				<textFieldExpression><![CDATA[$F{codigoVacunacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="171" y="6" width="100" height="20" uuid="2c098052-d347-4f60-9f49-5eeb1e9edff2"/>
+				<textFieldExpression><![CDATA[$F{nombreMascota}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="294" y="6" width="100" height="20" uuid="47580d56-f980-4d8c-8275-530ec15963cf"/>
+				<textFieldExpression><![CDATA[$F{concat(Veterinarios.nombreVeterinario, " ", Veterinarios.apellidoVeterinario)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="416" y="6" width="100" height="20" uuid="c04dd1e9-627e-429e-8cda-b3ce1ba28380"/>
+				<textFieldExpression><![CDATA[$F{nombreVacuna}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

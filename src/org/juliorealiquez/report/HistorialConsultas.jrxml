@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="HistorialConsultas" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b9450c49-af9b-448d-9652-c1fdda002c4e">
+	<property name="ireport.zoom" value="1.3310000000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="125"/>
+	<queryString>
+		<![CDATA[call sp_InformeHistorialConsultas();]]>
+	</queryString>
+	<field name="codigoConsulta" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreMascota" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="concat(Veterinarios.nombreVeterinario, &quot; &quot;, Veterinarios.apellidoVeterinario)" class="java.lang.String"/>
+	<field name="diagnostico" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band height="752">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="e6efc923-e472-4da6-bc57-b07b7cb29ef3"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="110" splitType="Stretch">
+			<staticText>
+				<reportElement x="294" y="59" width="278" height="24" uuid="6f3e2a95-10e6-42ca-8d9a-0e44a54c98da"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Informe de Historial de Consultas]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="36" splitType="Stretch">
+			<staticText>
+				<reportElement x="31" y="8" width="100" height="20" uuid="5238ec76-242b-401f-9789-589bd8354e17"/>
+				<text><![CDATA[Codigo Consulta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="152" y="8" width="100" height="20" uuid="3fd96a16-214b-462c-9471-6b26c008516e"/>
+				<text><![CDATA[Mascota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="277" y="8" width="120" height="20" uuid="2da9e898-288d-4761-9fb0-0c9c98b6567e"/>
+				<text><![CDATA[Veterinario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="423" y="8" width="114" height="20" uuid="5b178d56-aa0a-42e1-b595-111f66a71b3c"/>
+				<text><![CDATA[Diagnostico]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="31" y="5" width="100" height="20" uuid="460cec3d-9ac6-43df-877b-13a7368d0362"/>
+				<textFieldExpression><![CDATA[$F{codigoConsulta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="152" y="5" width="100" height="20" uuid="ced4f03e-e906-4751-8a25-7bc539e366d6"/>
+				<textFieldExpression><![CDATA[$F{nombreMascota}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="277" y="5" width="120" height="20" uuid="bbb817a3-e1d2-48f9-add2-85741c924725"/>
+				<textFieldExpression><![CDATA[$F{concat(Veterinarios.nombreVeterinario, " ", Veterinarios.apellidoVeterinario)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="423" y="5" width="114" height="20" uuid="e9afbfc1-8f49-4de1-b238-d51b3e04a3ec"/>
+				<textFieldExpression><![CDATA[$F{diagnostico}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Consultas" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="818e130b-a32e-4f7f-b8bf-3a8599414760">
+	<property name="ireport.zoom" value="1.3310000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="62"/>
+	<queryString>
+		<![CDATA[call sp_InformeConsultas();]]>
+	</queryString>
+	<field name="codigoConsulta" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fechaConsulta" class="java.sql.Timestamp">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="diagnostico" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="observaciones" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreMascota" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="concat(Clientes.nombreCliente, &quot; &quot;, Clientes.apellidoCliente)" class="java.lang.String"/>
+	<field name="concat(Veterinarios.nombreVeterinario, &quot; &quot;, Veterinarios.apellidoVeterinario)" class="java.lang.String"/>
+	<background>
+		<band height="752" splitType="Stretch">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="09ee5da8-4d76-45c2-8cb1-96557dc8edee"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="123" splitType="Stretch">
+			<staticText>
+				<reportElement x="387" y="59" width="185" height="24" uuid="b0ba5db2-0a93-4d59-b37a-f089df16dded"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Informe de Consultas]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="10" width="74" height="20" uuid="0ee72b99-9574-4a68-b08f-a13b02d48235"/>
+				<text><![CDATA[Codigo Consulta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="87" y="10" width="85" height="20" uuid="e87ce914-b3aa-4f2a-b718-57183746f869"/>
+				<text><![CDATA[Fecha de Consulta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="187" y="10" width="53" height="20" uuid="ebbb014a-b1a6-4cb9-a069-048b4f6b91b2"/>
+				<text><![CDATA[Diagnostico]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="255" y="10" width="69" height="20" uuid="96c7c2ae-6961-41bd-872d-1d05e063731a"/>
+				<text><![CDATA[Observaciones]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="337" y="10" width="50" height="20" uuid="795f4203-eae8-4e24-ad1c-4095d411ce5d"/>
+				<text><![CDATA[Mascota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="10" width="76" height="20" uuid="9cd585ec-6c23-430e-8afe-1c56f2729659"/>
+				<text><![CDATA[Cliente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="491" y="10" width="81" height="20" uuid="eaa23030-571e-46ac-9285-6873e31a6f60"/>
+				<text><![CDATA[Veterinario]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="31" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="5" width="74" height="20" uuid="5dbd258f-2c1c-45b7-bb3d-0a9b01473784"/>
+				<textFieldExpression><![CDATA[$F{codigoConsulta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="87" y="5" width="85" height="20" uuid="d17c030a-c9f1-4dce-b96c-cb9a6e9ab0d6"/>
+				<textFieldExpression><![CDATA[$F{fechaConsulta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="187" y="5" width="53" height="20" uuid="b9278309-eb01-4a84-bdfe-8bc4df08b514"/>
+				<textFieldExpression><![CDATA[$F{diagnostico}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="255" y="5" width="69" height="20" uuid="167e99bd-a564-45f9-a223-f0066b13af49"/>
+				<textFieldExpression><![CDATA[$F{observaciones}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="337" y="5" width="50" height="20" uuid="81c10626-ba68-47fa-9d27-8b9a5b0525b2"/>
+				<textFieldExpression><![CDATA[$F{nombreMascota}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="400" y="5" width="76" height="20" uuid="c2ce84ce-0cd9-49e5-9b4f-b3ec78221312"/>
+				<textFieldExpression><![CDATA[$F{concat(Clientes.nombreCliente, " ", Clientes.apellidoCliente)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="491" y="5" width="81" height="20" uuid="1650581d-9695-4121-8fff-6a5490d2a115"/>
+				<textFieldExpression><![CDATA[$F{concat(Veterinarios.nombreVeterinario, " ", Veterinarios.apellidoVeterinario)}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MotivoConsulta" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="2fa715d2-2288-4a5f-b7c7-f72b4bea5cfc">
+	<property name="ireport.zoom" value="1.4641000000000013"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="87"/>
+	<queryString>
+		<![CDATA[call sp_MotivoConsulta();]]>
+	</queryString>
+	<field name="codigoConsulta" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="concat(Clientes.nombreCliente, &quot; &quot;, Clientes.apellidoCliente)" class="java.lang.String"/>
+	<field name="nombreMascota" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="motivo" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band height="752">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="f9b32cec-ab50-43f9-a698-75fb46c94e84"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="147" splitType="Stretch">
+			<staticText>
+				<reportElement x="301" y="57" width="259" height="24" uuid="c076b58e-f8f9-4062-88e5-3982121a49ee"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Reporte de Motivo de Consulta]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="44" splitType="Stretch">
+			<staticText>
+				<reportElement x="415" y="8" width="100" height="20" uuid="0e357b6a-f74b-4361-8441-d951477bc16e"/>
+				<text><![CDATA[Motivo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="55" y="8" width="100" height="20" uuid="8118686f-d31a-4b65-8188-3bc1b5303ad4"/>
+				<text><![CDATA[Codigo Consulta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="172" y="8" width="100" height="20" uuid="3cd288d6-9e4a-4d49-b630-209c1cc9e12a"/>
+				<text><![CDATA[Cliente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="294" y="8" width="100" height="20" uuid="bc05677f-60d1-4873-896e-d11a05c762f7"/>
+				<text><![CDATA[Mascota]]></text>
+			</staticText>
+			<line>
+				<reportElement x="43" y="28" width="482" height="1" uuid="735f69fe-169c-4df1-a4d2-354871126326"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="29" splitType="Stretch">
+			<textField>
+				<reportElement x="415" y="4" width="100" height="20" uuid="847a9f85-a265-4250-ac73-4f6707376da3"/>
+				<textFieldExpression><![CDATA[$F{motivo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="55" y="4" width="100" height="20" uuid="4efbc624-1dfa-4888-b44c-5bf914e520a9"/>
+				<textFieldExpression><![CDATA[$F{codigoConsulta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="172" y="4" width="100" height="20" uuid="86b70961-2cff-42a6-a5cb-195408d4d5bf"/>
+				<textFieldExpression><![CDATA[$F{concat(Clientes.nombreCliente, " ", Clientes.apellidoCliente)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="294" y="4" width="100" height="20" uuid="9a4878ff-7572-4e92-a06a-4b072d20d114"/>
+				<textFieldExpression><![CDATA[$F{nombreMascota}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

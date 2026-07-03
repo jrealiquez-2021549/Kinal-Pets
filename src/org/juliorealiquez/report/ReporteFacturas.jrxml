@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteFacturas" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="fde4d47c-ca1c-4210-ae99-47598ffdc239">
+	<property name="ireport.zoom" value="1.3310000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="920"/>
+	<queryString>
+		<![CDATA[CALL sp_InformeFacturas();]]>
+	</queryString>
+	<field name="codigoFactura" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="concat(Empleados.nombreEmpleado, &quot; &quot;, Empleados.apellidoEmpleado)" class="java.lang.String"/>
+	<field name="concat(Clientes.nombreCliente, &quot; &quot;, Clientes.apellidoCliente)" class="java.lang.String"/>
+	<field name="nombreMascota" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band height="752">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="b885d422-fa66-4040-94bd-886d4bdd0bc3"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="103" splitType="Stretch">
+			<staticText>
+				<reportElement x="359" y="61" width="223" height="24" uuid="1765d2e1-bf5e-46b2-bc15-2594a7b8233c"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Reporte de Vacunaciones]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="31" splitType="Stretch">
+			<staticText>
+				<reportElement x="62" y="6" width="100" height="20" uuid="97671350-8244-4dff-b6d4-b5d295e40fd8"/>
+				<text><![CDATA[codigoFactura]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="174" y="6" width="100" height="20" uuid="0a7bf9d6-aed3-422f-b0d0-97ecd8a6c789"/>
+				<text><![CDATA[concat(Empleados.nombreEmpleado, " ", Empleados.apellidoEmpleado)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="289" y="6" width="100" height="20" uuid="46ec84c5-b1a0-4f15-b217-20fe84cd8b9c"/>
+				<text><![CDATA[concat(Clientes.nombreCliente, " ", Clientes.apellidoCliente)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="405" y="6" width="100" height="20" uuid="87bf3478-fc6e-42c8-9f9b-518e20b13e3a"/>
+				<text><![CDATA[nombreMascota]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="29" splitType="Stretch">
+			<textField>
+				<reportElement x="62" y="5" width="100" height="20" uuid="06810b7c-808e-441e-bf16-9cd6f3a12463"/>
+				<textFieldExpression><![CDATA[$F{codigoFactura}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="174" y="5" width="100" height="20" uuid="9032f78a-9766-4750-9963-b3968b477feb"/>
+				<textFieldExpression><![CDATA[$F{concat(Empleados.nombreEmpleado, " ", Empleados.apellidoEmpleado)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="289" y="5" width="100" height="20" uuid="31c819bc-99e2-4d0d-a6ef-6dcb6c25f198"/>
+				<textFieldExpression><![CDATA[$F{concat(Clientes.nombreCliente, " ", Clientes.apellidoCliente)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="405" y="5" width="100" height="20" uuid="4f6dca8c-3ba0-4a4f-8c98-14ef2e6f9911"/>
+				<textFieldExpression><![CDATA[$F{nombreMascota}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+</jasperReport>

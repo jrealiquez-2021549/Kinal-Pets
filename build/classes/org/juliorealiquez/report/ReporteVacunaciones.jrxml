@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteVacunaciones" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="be4d5d58-9870-4146-a346-f4783ad4eea9">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[CALL sp_InformeVacunaciones();]]>
+	</queryString>
+	<field name="codigoVacunacion" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreVacuna" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="concat(Veterinarios.nombreVeterinario, &quot; &quot;, Veterinarios.apellidoVeterinario)" class="java.lang.String"/>
+	<field name="nombreMascota" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="concat(Clientes.nombreCliente, &quot; &quot;, Clientes.apellidoCliente)" class="java.lang.String"/>
+	<background>
+		<band height="752">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="8f3663c9-bbb6-41f1-901d-83eb18c6c2e1"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="107" splitType="Stretch">
+			<staticText>
+				<reportElement x="349" y="55" width="223" height="24" uuid="efd93d92-cf11-4927-b798-77e42a98b40d"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Reporte de Vacunaciones]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="42" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="12" width="100" height="20" uuid="2a9fbd36-e65f-4236-add7-1f0ac158071f"/>
+				<text><![CDATA[codigoVacunacion]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="117" y="12" width="100" height="20" uuid="68333ab0-b2b5-4c1e-b5ea-b69f1f618e20"/>
+				<text><![CDATA[nombreVacuna]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="349" y="12" width="100" height="20" uuid="3be0a9a0-5995-416d-ba80-b0df41e650cc"/>
+				<text><![CDATA[nombreMascota]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="32" width="572" height="1" uuid="1233c589-fd80-4a09-a044-a45803fa865e"/>
+			</line>
+			<staticText>
+				<reportElement x="235" y="12" width="100" height="20" uuid="73cdc740-9f05-4b63-8485-f2e55078ab94"/>
+				<text><![CDATA[concat(Veterinarios.nombreVeterinario, " ", Veterinarios.apellidoVeterinario)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="472" y="13" width="100" height="20" uuid="64d469e1-e225-42e4-a4fc-542016714007"/>
+				<text><![CDATA[concat(Clientes.nombreCliente, " ", Clientes.apellidoCliente)]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="33" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="8" width="100" height="20" uuid="dd88410e-40c1-4433-b521-59014238f3ba"/>
+				<textFieldExpression><![CDATA[$F{codigoVacunacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="117" y="8" width="100" height="20" uuid="5c58e163-a05a-4912-8cc0-153036852dea"/>
+				<textFieldExpression><![CDATA[$F{nombreVacuna}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="349" y="8" width="100" height="20" uuid="a3a9fa93-8b98-4c2c-a4ac-3ba57c9a061c"/>
+				<textFieldExpression><![CDATA[$F{nombreMascota}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="235" y="8" width="100" height="20" uuid="0941f1bd-2f91-4935-a3f2-36b1894e71d1"/>
+				<textFieldExpression><![CDATA[$F{concat(Veterinarios.nombreVeterinario, " ", Veterinarios.apellidoVeterinario)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="472" y="8" width="100" height="20" uuid="dca833a4-8005-4d2e-b427-cb7c9b5605ca"/>
+				<textFieldExpression><![CDATA[$F{concat(Clientes.nombreCliente, " ", Clientes.apellidoCliente)}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+</jasperReport>

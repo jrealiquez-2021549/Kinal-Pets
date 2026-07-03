@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MedicamentosComprados" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="482525c8-5a91-432a-80e0-817a301a6d47">
+	<property name="ireport.zoom" value="1.464100000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="112"/>
+	<queryString>
+		<![CDATA[call sp_InformeMedicamentosComprados();]]>
+	</queryString>
+	<field name="codigoCompra" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="detalle" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreProveedor" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreMedicamento" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fechaCompra" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band height="752">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="c52a573d-b622-4f7c-bd63-db5c15a75b6f"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="115" splitType="Stretch">
+			<staticText>
+				<reportElement x="256" y="57" width="316" height="24" uuid="3d1a61a6-a931-4d21-99e1-046a6107514e"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Informe de Medicamentos Comprados]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="33" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="6" width="100" height="20" uuid="8e9399a2-1437-4297-b74f-424b9d404cca"/>
+				<text><![CDATA[Codigo Compra]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="119" y="6" width="100" height="20" uuid="4f71ba7c-a7dd-4246-a90a-eec6d69b9b19"/>
+				<text><![CDATA[Detalles]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="239" y="6" width="100" height="20" uuid="b838b950-da9f-4d02-bd4e-202d2d92b93a"/>
+				<text><![CDATA[Proveedor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="360" y="6" width="100" height="20" uuid="8e53b364-d781-40c8-8987-7d3417312989"/>
+				<text><![CDATA[Medicamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="483" y="6" width="89" height="20" uuid="c4305a43-5b75-4d94-ad3e-fcbf07d92fc4"/>
+				<text><![CDATA[Fecha de Compra]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="26" width="572" height="1" uuid="2f4f0e49-8f58-4f95-9ec2-6dda553fb37c"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="27" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="3" width="100" height="20" uuid="9534caf4-2497-4cc8-b153-393abf6f60a6"/>
+				<textFieldExpression><![CDATA[$F{codigoCompra}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="119" y="3" width="100" height="20" uuid="57925716-f3f1-4ffd-aca6-398358604ad6"/>
+				<textFieldExpression><![CDATA[$F{detalle}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="239" y="3" width="100" height="20" uuid="6df0af69-2e07-47fa-95b7-ab209fa24c6b"/>
+				<textFieldExpression><![CDATA[$F{nombreProveedor}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="360" y="3" width="100" height="20" uuid="c128361f-6a2e-4d06-bddf-729fba8c7bfc"/>
+				<textFieldExpression><![CDATA[$F{nombreMedicamento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="483" y="3" width="89" height="20" uuid="ae3607b8-89e1-4ef0-9cf5-263716879a61"/>
+				<textFieldExpression><![CDATA[$F{fechaCompra}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

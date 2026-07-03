@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="FacturaTotal" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="85183697-243a-4818-99c6-8ab8cf757d18">
+	<property name="ireport.zoom" value="1.2100000000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[call sp_InformeFacturasTotal();]]>
+	</queryString>
+	<field name="codigoFactura" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fechaEmision" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="concat(Clientes.nombreCliente, &quot; &quot;, Clientes.apellidoCliente)" class="java.lang.String"/>
+	<field name="concat(Empleados.nombreEmpleado, &quot; &quot;, Empleados.apellidoEmpleado)" class="java.lang.String"/>
+	<field name="total" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band height="752">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="8038dc5c-d087-430a-8422-e9835ab12d55"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="110" splitType="Stretch">
+			<staticText>
+				<reportElement x="353" y="58" width="219" height="24" uuid="19005501-7de4-4a3e-9131-b5eda3e9027d"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Reporte de Facturas Total]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="42" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="9" width="100" height="20" uuid="574e717b-603c-4fa3-8317-acc71d897535"/>
+				<text><![CDATA[Codigo Factura]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="121" y="9" width="100" height="20" uuid="52dd4ba8-d6bd-4d95-b97a-f228857bd880"/>
+				<text><![CDATA[Fecha de Emision]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="243" y="9" width="100" height="20" uuid="0947dd17-d7f1-4258-98a2-fb328d27ea39"/>
+				<text><![CDATA[Cliente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="366" y="9" width="100" height="20" uuid="6c067090-df75-464f-9307-8f0c4fcef72d"/>
+				<text><![CDATA[Empleado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="486" y="9" width="86" height="20" uuid="be8971a8-51ef-4087-b8cf-bfbf297579db"/>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="28" width="572" height="1" uuid="96527849-37d9-4711-9e89-74b75ae7b61a"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="32" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="6" width="100" height="20" uuid="027212fa-8323-4477-9d6b-9f2b55b0c08a"/>
+				<textFieldExpression><![CDATA[$F{codigoFactura}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="121" y="6" width="100" height="20" uuid="c0bffc61-b66b-42ce-850c-cbc44a9cd622"/>
+				<textFieldExpression><![CDATA[$F{fechaEmision}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="243" y="6" width="100" height="20" uuid="1e87b1f6-eb59-4fab-bde2-73f6608f3d7c"/>
+				<textFieldExpression><![CDATA[$F{concat(Clientes.nombreCliente, " ", Clientes.apellidoCliente)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="366" y="6" width="100" height="20" uuid="b1eff769-a4b5-4ae8-bd8d-ea52462d31f3"/>
+				<textFieldExpression><![CDATA[$F{concat(Empleados.nombreEmpleado, " ", Empleados.apellidoEmpleado)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="486" y="6" width="86" height="20" uuid="6472975e-4ab5-4abe-a077-b4f95b21b0c7"/>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

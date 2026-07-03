@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteRecetas" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8459d624-06ee-4634-9bb9-2886f8aeb676">
+	<property name="ireport.zoom" value="1.0000000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[CALL sp_InformeRecetas();]]>
+	</queryString>
+	<field name="codigoReceta" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreMedicamento" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="dosis" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="duracionDias" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreMascota" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band height="752">
+			<image>
+				<reportElement x="0" y="0" width="572" height="752" uuid="6af07099-4bb0-4982-a929-5d44da6f70ff"/>
+				<imageExpression><![CDATA[
+                                    this.getClass().getResourceAsStream("/org/juliorealiquez/report/hoja_membretada.jpg")
+                                ]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="112" splitType="Stretch">
+			<staticText>
+				<reportElement x="401" y="58" width="171" height="24" uuid="5527c329-927d-4d64-8520-2f16207b720a"/>
+				<textElement>
+					<font fontName="Arial Black" size="15"/>
+				</textElement>
+				<text><![CDATA[Reporte de Recetas]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="22" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="48" splitType="Stretch">
+			<staticText>
+				<reportElement x="11" y="13" width="100" height="20" uuid="f422c211-997e-4f4f-82d8-45923a372ef7"/>
+				<text><![CDATA[codigoReceta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="122" y="13" width="100" height="20" uuid="69310c6c-3a5d-465a-b21e-ae4fd28c5956"/>
+				<text><![CDATA[nombreMedicamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="234" y="13" width="100" height="20" uuid="0a52f7df-29b7-4632-a795-e7d9d286c8ff"/>
+				<text><![CDATA[dosis]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="346" y="13" width="100" height="20" uuid="3701c9c7-dfb8-4a3c-84b6-590c6481d7a8"/>
+				<text><![CDATA[duracionDias]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="459" y="13" width="100" height="20" uuid="0236a218-a437-4cf1-aeb3-555dcc44ed07"/>
+				<text><![CDATA[nombreMascota]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="32" width="572" height="1" uuid="b5825823-4d6c-4177-9197-51becdfdae71"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="32" splitType="Stretch">
+			<textField>
+				<reportElement x="11" y="7" width="100" height="20" uuid="cecd8724-86f6-4067-aea5-bddaca885f94"/>
+				<textFieldExpression><![CDATA[$F{codigoReceta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="122" y="7" width="100" height="20" uuid="be066ca1-1ff8-4994-97a8-4fbc511d8ab1"/>
+				<textFieldExpression><![CDATA[$F{nombreMedicamento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="234" y="7" width="100" height="20" uuid="2555d83b-0974-45cc-9dee-c7eec1c7dfcd"/>
+				<textFieldExpression><![CDATA[$F{dosis}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="346" y="7" width="100" height="20" uuid="9aa83e25-42a9-45fd-a040-ff2b2b13a278"/>
+				<textFieldExpression><![CDATA[$F{duracionDias}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="459" y="7" width="100" height="20" uuid="d7ebcc15-7cfc-4ee0-baf1-a161a4e63c06"/>
+				<textFieldExpression><![CDATA[$F{nombreMascota}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+</jasperReport>
